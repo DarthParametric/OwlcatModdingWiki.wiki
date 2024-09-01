@@ -1,3 +1,15 @@
-1. Install the NuGet `wrathsoundvoicemod` template
-1. ???
-1. Profit
+This page provides a basic guide for creating a new, standalone soundbank for PCs or mercenaries in WOTR. The soundbank will be appended to the list of available choices in the Voice list of the character creator. It won't replace any of the default vanilla soundbanks. The soundbank itself needs to be created in Wwise. A Unity Mod Manager C# mod is required to generate a new barks blueprint and have the game load the soundbank.
+
+## Overview of Character Barks
+Before beginning, it is instructive to examine the existing vanilla player soundsets to understand how they work. [BubblePrints](https://github.com/factubsio/BubblePrints) is recommended, although you can also look at the appropriate JSON blueprint (`.jbp`) found in blueprints.zip in the game's install folder using Notepad++ or other text editor if you prefer.
+
+Start by searching for `PC_Female_Cunning_Barks` in BubblePrints (alternatively, `\Sound\Barks\PC\PC_Female_Cunning\PC_Female_Cunning_Barks.jbp`). This has the most barks of all the vanilla player soundsets, so it's a useful template. The first thing to note is that the type is a `UnitAsksList` blueprint. This is where we'll need UMM to inject our custom blueprint. In the Component list we can see a couple of items of note up the top, like the `PreviewSound` (what you hear when you click on the name in the Voices list in the character creator), which we'll circle back to later.
+
+The meat of the blueprint is the actual Barks themselves, starting with `Aggro`. Each of these have one or more `AkEvent` entries, which are the in-game triggers that fire a given audio file. This is part of the "AkSoundEngine", i.e. the game engine side of Wwise. The Asks blueprint links a particular AkEvent to a particular Bark. In Wwise you link your audio to Events which match the AkEvent names in your soundbank. The Barks also have a set of variables that control things like whether a sound will interrupt an already playing sound, the cooldown before one of the Bark's AkEvents can trigger again, the random chance of an AkEvent actually triggering a sound, etc.
+
+Note that there are a couple of Barks that have no AkEvents defined: `RefuseUnequip` (presumably for curses), `StormRain`, and `StormSnow`. The last Bark is `AnimationBarks`. This is a particular sub-class of Barks that, as the name suggests, are linked to specific animations. Thus they have an `AnimationEvent` as well as an AkEvent. The vanilla player soundsets only have two defined, `AttackShort` and `CoupDeGrace`, but there are number of others available. More on that later.
+
+On a final note, this is the full array of available root Barks, as defined in `Kingmaker.Visual.Sound.UnitAsksComponent.Bark`. However, as noted above there are a number of additional AnimationEvents that can potentially be added to a soundset. These are defined in `Kingmaker.Visual.Sound.MappedAnimationEventType`. Of primary interest for player/merc soundsets are the spell casting AnimationEvents, which will be covered later.
+
+## Creating the Mod C# Project
+In order to create the mod, we'll make use of a Owlcat NuGet template. Go to the [OwlcatNuGetTemplates](https://github.com/xADDBx/OwlcatNuGetTemplates) repository and follow the instructions in the readme to install the `wrathsoundvoicemod` template. If you already have Visual Studio installed you can skip to the section covering installation of the `Owlcat.Templates` package and the setup of your project using the `wrathsoundvoicemod` template.
