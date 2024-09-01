@@ -1,4 +1,3 @@
-## Overview of Character Barks
 Before beginning, it is instructive to examine the existing vanilla player soundsets to understand how they work. [BubblePrints](https://github.com/factubsio/BubblePrints) is recommended, although you can also look at the appropriate JSON blueprint (`.jbp`) found in blueprints.zip in the game's install folder using Notepad++ or other text editor if you prefer.
 
 Start by searching for `PC_Female_Cunning_Barks` in BubblePrints (alternatively, `PC_Female_Cunning_Barks.jbp`). This has the most barks of all the vanilla player soundsets, so it's a useful template for custom soundsets. The first thing to note is that the type is a `UnitAsksList` blueprint. This is where we'll need UMM to inject our custom blueprint. In the Component list we can see a couple of items of note up the top, like the `PreviewSound` (what you hear when you click on the name in the Voices list in the character creator), which we'll circle back to later.
