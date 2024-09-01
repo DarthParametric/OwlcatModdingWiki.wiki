@@ -1,4 +1,3 @@
-## Creating the Soundbank in Wwise
 If you are completely unfamiliar with Wwise, it is strongly advised that you make use of the official tutorials which cover the basics of the program's layout, conventions, and workflow. Have a look at the "Wwise-101" introductory tutorial series page on their [website](https://www.audiokinetic.com/en/courses/wwise101/) or its [playlist](https://www.youtube.com/playlist?list=PLXMeprTk4ORPxeFVB6o5t1_IHyHkf4BgOc) on their Youtube channel.
 
 A Wwise version that is compatible with the game is required. As of Wrath v2.3.3, Wwise 2019.2.15 is suitable. Download the Audiokinetic launcher (requires creation of an account) and install Wwise. It's recommended to create and archive an offline installer (~500mb) for potential later use.
