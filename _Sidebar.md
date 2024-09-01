@@ -11,6 +11,11 @@
 * [[Publicize Assemblies]]
 * [[Modifying Soundbanks]]
 * [[Creating Custom Soundbanks]]
+    * [[Overview of Character Barks]]
+    * [[Initial Project Creation]]
+    * [[Creating the Soundbank in Wwise]]
+    * [[Building and Testing]]
+    * [[Adding Extra Events]]
 </details>
 
 <details>
