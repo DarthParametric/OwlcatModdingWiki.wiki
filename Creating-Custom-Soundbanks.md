@@ -6,7 +6,7 @@ To make it more digestible, the guide has been broken down into separate pages:
 
 [[Initial Project Creation]]
 
-[[Creating the Soundbank in Wwise]]
+[[Creating the SoundBank in Wwise]]
 
 [[Building and Testing]]
 
