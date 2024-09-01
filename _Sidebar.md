@@ -10,6 +10,7 @@
 * [[Modding Resources]]
 * [[Publicize Assemblies]]
 * [[Modifying Soundbanks]]
+* [[Creating Custom Soundbanks]]
 </details>
 
 <details>
