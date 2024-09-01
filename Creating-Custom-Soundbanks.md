@@ -1,4 +1,4 @@
-This page provides a basic guide for creating a new, standalone soundbank for PCs or mercenaries in WOTR. The soundbank will be appended to the list of available choices in the Voice list of the character creator. It won't replace any of the default vanilla soundbanks. The soundbank itself needs to be created in Wwise. A Unity Mod Manager C# mod is required to generate a new barks blueprint and have the game load the soundbank.
+This page provides a basic guide for creating a new, standalone soundbank for PCs or mercenaries in Wrath of the Righteous. The soundbank will be appended to the list of available choices in the Voice list of the character creator. It won't replace any of the default vanilla soundbanks. The soundbank itself needs to be created in Wwise. A Unity Mod Manager C# mod is required to generate a new barks blueprint and have the game load the soundbank.
 
 ## Overview of Character Barks
 Before beginning, it is instructive to examine the existing vanilla player soundsets to understand how they work. [BubblePrints](https://github.com/factubsio/BubblePrints) is recommended, although you can also look at the appropriate JSON blueprint (`.jbp`) found in blueprints.zip in the game's install folder using Notepad++ or other text editor if you prefer.
@@ -19,5 +19,7 @@ In order to create the mod, we'll make use of an Owlcat NuGet template which wil
 For a generic soundset, you shouldn't need to do anything more at this point than an initial Build and Clean in Visual Studio to make sure the Assembly Publicize step takes place and everything is working correctly without errors. If you wish to add additional AnimationEvents that will require editing Main.cs, which will be covered later.
 
 ## Creating the Soundbank in Wwise
-If you are completely unfamiliar with Wwise, I would strongly advise making use of the official tutorials which cover the basics of the program's layout, conventions, and workflow. Have a look at the "Wwise-101" introductory tutorial series page on the [official website](https://www.audiokinetic.com/en/courses/wwise101/) or its [playlist](https://www.youtube.com/playlist?list=PLXMeprTk4ORPxeFVB6o5t1_IHyHkf4BgOc) on their official Youtube channel.
+If you are completely unfamiliar with Wwise, I would strongly advise making use of the official tutorials which cover the basics of the program's layout, conventions, and workflow. Have a look at the "Wwise-101" introductory tutorial series page on their [website](https://www.audiokinetic.com/en/courses/wwise101/) or its [playlist](https://www.youtube.com/playlist?list=PLXMeprTk4ORPxeFVB6o5t1_IHyHkf4BgOc) on their Youtube channel.
+
+You will need a Wwise version that is compatible with the game. As of Wrath v2.3.3, Wwise 2019.2.15 is suitable. Download the Audiokinetic installer (requires creation of an account) and install Wwise. It's recommended to create and archive an offline installer for potential later use (~500mb).
 
