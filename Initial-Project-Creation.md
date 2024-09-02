@@ -16,4 +16,4 @@ BlueprintRoot.Instance.CharGen.m_FemaleVoices = BlueprintRoot.Instance.CharGen.m
 
 Save `Main.cs`.
 
-For a generic soundset, you shouldn't need to do anything more at this point than an initial Build and Clean in Visual Studio to make sure the Assembly Publicize step takes place and everything is working correctly without any errors. If you wish to add additional AnimationEvents then that will require editing the blueprint in `Main.cs`, which will be covered later.
+For a generic soundset, you shouldn't need to do anything more at this point than an initial Clean in Visual Studio to make sure the Assembly Publicize step takes place. Don't perform a Build yet or you'll get an error about missing files. If you wish to add additional AnimationEvents then that will require editing the blueprint in `Main.cs`, which will be covered later.
