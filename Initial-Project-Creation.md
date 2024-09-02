@@ -4,13 +4,13 @@ In order to create the mod, we'll make use of an Owlcat NuGet template which wil
 
 Open `Main.cs` in Visual Studio. Scroll right down to the bottom and find the line:
 
-```
+```csharp
 BlueprintRoot.Instance.CharGen.m_MaleVoices = BlueprintRoot.Instance.CharGen.m_MaleVoices
 ```
 
 If you plan on creating a soundset for male characters then you don't need to change anything. However, if you want to create a soundset for female characters then you need to change this line to:
 
-```
+```csharp
 BlueprintRoot.Instance.CharGen.m_FemaleVoices = BlueprintRoot.Instance.CharGen.m_FemaleVoices
 ```
 
