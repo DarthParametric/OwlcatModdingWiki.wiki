@@ -38,6 +38,6 @@ If your soundset is not working at all, ensure that:
 If the issues persist, please make a post in the `#mod-dev-technical` channel of the [official Owlcat Discord server](https://discord.com/invite/owlcat) with the full details of your problem (and a link to your project repository, if you have one).
 
 ## Publish the Mod
-Assuming you plan on releasing your mod publicly, you may wish to try a small beta period first. You can try recruiting some willing ~guinea pigs~ volunteer testers in the `#mod-user-general` channel of the Owlcat Discord, or on the [/r/Pathfinder_Kingmaker subreddit](https://old.reddit.com/r/Pathfinder_Kingmaker).
+Assuming you plan on releasing your mod publicly, you may wish to try a small beta period first. You can try recruiting some willing ~guinea pigs~ volunteer testers in the `#mod-user-general` channel of the Owlcat Discord, or on the [unofficial subreddit](https://old.reddit.com/r/Pathfinder_Kingmaker) for Kingmaker and Wrath.
 
 If you plan to upload your mod to Github, you'll want to edit the Repository.json file, found in the root `<ProjectName> folder`, in a text editor or directly on Github itself. You can add the `DownloadUrl` field to point to the archive of your latest release. You may want to examine some other mods to see examples of how this is done.
