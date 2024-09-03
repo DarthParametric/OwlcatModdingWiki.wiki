@@ -22,8 +22,10 @@ Now the moment of truth. You should see your custom voice in the list below all 
 
 To test the actual main content of your soundset, you'll need a character using it that you can move around the game world and engage in combat. Creating a mercenary in a save in the early part of the game in Kenabres is fine for this. The Market Square should provide plenty of combat as well as things like hidden objects to trigger the various sound Events. Toybox will allow you to teleport back and forth between the Market Square and the Defender's Heart to speed things up. Mercenaries are typically preferable to using the player character for testing since they are disposable in the event you need to make radical changes (such as changing your project's GUID/scrapping it entirely).
 
-### Testing Checklist
+### Testing Checklist and Troubleshooting
 * Ensure that your sounds don't have any unwanted distortion or reverberation
 * Ensure that your sounds are of equivalent volume to the vanilla soundsets at full zoom-out and full zoom-in
-* Ensure that your sounds have equivalent falloff to the vanilla soundsets as you move the camera away from the selected unit
+* Ensure that your sounds have equivalent falloff to the vanilla soundsets as you pan the camera away from the selected unit
 * Ensure that your sounds properly play for given Events (note that some Events have a low probability to occur, e.g. moving)
+
+If 
