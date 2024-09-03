@@ -1,7 +1,7 @@
 ## Build in Visual Studio
 Load the project solution in VS. Right click on the project in the Solution Explorer and choose Build. In the output window at the bottom of the screen you'll see the result. If everything worked as intended, you should see a `Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped` message. 
 
-VS will automatically create a folder for your mod in the game's Mod folder (if it doesn't already exist) and copy the the mod's DLL, Info.json, your soundbank, and SoundbanksInfo.xml to that folder. It will also zip up your mod's content ready for distribution, which you can find in `<ProjectName>\<ProjectName>\bin\Debug\`
+VS will automatically create a folder for your mod in the game's Mod folder (if it doesn't already exist) and copy the the mod's DLL, Info.json, your soundbank, and SoundbanksInfo.xml to that folder. It will also zip up your mod's content ready for distribution, which you can find in `<ProjectName>\<ProjectName>\bin\Debug\`, although note that this will be deleted when you perform a Clean.
 
 With the mod built and exported, it's time to test it in-game.
 
