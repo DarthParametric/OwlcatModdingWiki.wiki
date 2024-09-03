@@ -13,7 +13,7 @@ If your build fails for some reason, ensure the following:
 * You have generated your soundbank (located in `<ProjectName>\WrathWwiseTemplate\GeneratedSoundBanks\Windows`)
 * You haven't changed the project's folder structure or folder names after the initial template generation
 
-If the issues persist, please post your VS error log in the `#mod-dev-technical` channel of the [official Owlcat Discord server](https://discord.com/invite/owlcat).
+If the issues persist, please post your VS error log (and a link to your project repository, if you have one) in the `#mod-dev-technical` channel of the [official Owlcat Discord server](https://discord.com/invite/owlcat).
 
 ## Testing the Mod
 Run the game. You may want to open the Unity Mod Manager window at the main menu to confirm that your mod shows up in the list and that it is active. You have two options for an initial test. Either quickly start a new game, or load an existing game and hire a mercenary. Either way, you only need to skip through to the end of character creation to the Voice selection window. 
@@ -35,7 +35,7 @@ If your soundset is not working at all, ensure that:
 * The Events have attached audio (not flagged Missing)
 * You are not seeing any error messages in player.log
 
-If the issues persist, please post your VS error log in the `#mod-dev-technical` channel of the [official Owlcat Discord server](https://discord.com/invite/owlcat).
+If the issues persist, please make a post in the `#mod-dev-technical` channel of the [official Owlcat Discord server](https://discord.com/invite/owlcat) with the full details of your problem (and a link to your project repository, if you have one).
 
 ## Publish the Mod
 Assuming you plan on releasing your mod publicly, you may wish to try a small beta period first. You can try recruiting some willing ~guinea pigs~ volunteer testers in the `#mod-user-general` channel of the Owlcat Discord, or on the [/r/Pathfinder_Kingmaker subreddit](https://old.reddit.com/r/Pathfinder_Kingmaker).
