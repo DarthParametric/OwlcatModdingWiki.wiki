@@ -85,4 +85,37 @@ This patches the `SilentCaster` check to make it look for the presence of the `N
 At this point you can save Main.cs and Build your project to test the patch is working. Load up a save that has a unit with your soundset and have it cast some spells. Remember these need to be regular spells, not Quickened ones. If all went to plan then you should be getting the regular casting animations but no chanting sounds.
 
 ## Add Chant Entry Data
-Now that 
+Now that we've disabled the vanilla chants, we can have the game play our custom ones. In Main.cs, scroll through the blueprint until you find `AnimationEvent = MappedAnimationEventType.Cast`. This is the first of the chants. You'll see it's `Entries` list is empty:
+```csharp
+                        Entries = [],
+```
+
+We need to add a custom Event to it that we can link in Wwise. Like so:
+```csharp
+                        Entries =
+                        [
+                            new()
+                            {
+                                Text = null,
+                                AkEvent = "<ProjectName>_Cast",
+                                RandomWeight = 0.0f,
+                                ExcludeTime = 0,
+                                m_RequiredFlags = [],
+                                m_ExcludedFlags = [],
+                                m_RequiredEtudes = null,
+                                m_ExcludedEtudes = null
+                            }
+                        ],
+```
+
+You can name `<ProjectName>_Cast` whatever you like, but it must match the Event name in Wwise. The pre-existing Events in the template follow the `<ProjectName>_xxx` format, so sticking with that means less work.
+
+The subsequent chants are all the same, the only difference is their AkEvent names. `<ProjectName>_CastLong`, `<ProjectName>_CastShort`, etc. As mentioned previously, it's advisable to leave `Precast`'s Entries list blank unless you have some extremely short sounds for it. But feel free to experiment.
+
+Assuming you have populated the chant containers in Wwise, linked them to their Events, added the Events to the soundbank, and generated it, then save Main.cs and Build. Load up a save to check out your custom spell casting chants in action.
+
+### Troubleshooting
+As usual, if you are having problems first confirm everything is set up as it should be. Sounds are attached to Events, Events are added to the soundbank, the soundbank is freshly generated, the Event names match the AkEvent names exactly. If the issues persist, please make a post in the #mod-dev-technical channel of the Owlcat Discord. You will definitely need to supply source code if using added AnimationBarks, so consider uploading your source to Github if you haven't already.
+
+## Other Options
+Casting chants should be the hardest example. The other types of AnimationBarks and the unused weather Barks should only require blueprint editing and matching Events in Wwise, no custom code. Have a look at the barks blueprints of animal companions and various monster units for some ideas.
