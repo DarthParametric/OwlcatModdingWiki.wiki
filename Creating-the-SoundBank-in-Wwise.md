@@ -55,7 +55,7 @@ If you select the Voices_Root and switch to its Positioning tab, you'll see it h
 
 One other change you may need to make is adding a custom `CameraZoom` gain curve. Early testing revealed incorrect, seemingly inverse, behaviour with the Owlcat curve, which is located on the audio bus in the vanilla Init.bnk and thus inherited by any custom bank. If your in-game testing reveals similar behaviour, select the `<ProjectName>` container, switch to its RTPC tab, click the `>>` Create button, select `Make-up Gain`, then click the second `>>` button and choose `Game Parameters` &rarr; `CameraZoom`. Testing found a curve from 0dB at zoom 0 to -4dB at zoom 100 with an Exponential (Base 3) interpolation gave results most closely mimicking the vanilla soundset behaviour:
 
-![Custom CameraZoom Make-Up Gain Curve](../../blob/main/Media/Tutorial_Custom_Soundbank/Wwise_Custom_CameraZoom_Make-up_Gain_Curve.png?raw=true)
+![Custom CameraZoom Make-Up Gain Curve](../../OwlcatModdingWiki/blob/main/Media/Tutorial_Custom_Soundbank/Wwise_Custom_CameraZoom_Make-up_Gain_Curve.png?raw=true)
 
 You may need to adjust the curve based on the results of the in-game testing of your bank.
 
