@@ -28,4 +28,4 @@ To test the actual main content of your soundset, you'll need a character using 
 * Ensure that your sounds have equivalent falloff to the vanilla soundsets as you pan the camera away from the selected unit
 * Ensure that your sounds properly play for given Events (note that some Events have a low probability to occur, e.g. moving)
 
-If 
+Depending on the results of your testing, you may need to refer back to the [[custom settings|Creating-the-SoundBank-in-Wwise#a-note-on-custom-settings]] section of creating the soundbank.
