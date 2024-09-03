@@ -40,7 +40,7 @@ The majority of the Barks are housed in switch containers in order to detect whe
 
 As before, import suitable audio tracks into your containers, link the parent switch container to the corresponding Event, and then assign the Event to your soundbank.
 
-### Barks: The Special Case - Fatigue
+### Barks: Fatigue, the Special Case
 Fatigue has the most convoluted arrangement of any Bark, because it has to account for not only stealth but also whether or not the Event triggers on the world map or in an area map. On top of that, it also needs to be muted during dialogue and other events, for which a specific game state was created (`FATIGUEBARKMUTE`). The parent switch container determines whether the unit is on the world map via `GameAudioState`, and if so is assigned to a random container. The rest of the states are assigned to a typical `StealthAsks` switch container with two random container children, as used in the previous Barks. The audio in the `World_Map` container can be duplicates of the audio in the `StealthOff` container.
 
 Once again, import suitable audio tracks into your containers, link the parent switch container to the corresponding Event, and then assign the Event to your soundbank.
@@ -51,4 +51,5 @@ Typically most soundsets will not require custom spell casting chants, so the Ev
 Refer to the [[Adding Extra Events]] page for further info.
 
 ### Generating the SoundBank
-Now that your soundset is assembled, confirm that
+Now that your soundset is assembled, confirm that all of the required Events are present in the soundbank and that none of them show up as `[Missing]` in the Event Viewer in the bottom left. The Missing notification means nothing has been assigned to that Event's default action. Note that spell casting chants being Missing/unassigned is fine if you aren't adding chants.
+
