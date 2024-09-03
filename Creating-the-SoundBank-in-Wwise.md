@@ -53,3 +53,6 @@ Refer to the [[Adding Extra Events]] page for further info.
 ### Generating the SoundBank
 Now that your soundset is assembled, confirm that all of the required Events are present in the soundbank and that none of them show up as `[Missing]` in the Event Viewer in the bottom left. The Missing notification means nothing has been assigned to that Event's default action. Note that spell casting chants being Missing/unassigned is fine if you aren't adding chants.
 
+Switch to the SoundBanks tab. Right click on your soundbank and choose `Generate Soundbank(s) for current platform`. This will encode your audio and compile it into a BNK in the `GeneratedSoundBanks\Windows` folder. Inside you'll find an Init.bnk, your custom bank, two text files, and two XML files. You don't need to do anything with these files directly. Visual Studio will automatically copy them when you build your mod.
+
+With the soundbank generated you can save your project and close Wwise.
