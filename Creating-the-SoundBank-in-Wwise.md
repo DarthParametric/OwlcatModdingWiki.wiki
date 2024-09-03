@@ -55,4 +55,4 @@ Now that your soundset is assembled, confirm that all of the required Events are
 
 Switch to the SoundBanks tab. Right click on your soundbank and choose `Generate Soundbank(s) for current platform`. This will encode your audio and compile it into a BNK in the `GeneratedSoundBanks\Windows` folder. Inside you'll find an Init.bnk, your custom bank, two text files, and two XML files. You don't need to do anything with these files directly. Visual Studio will automatically copy them when you build your mod.
 
-With the soundbank generated you can save your project and close Wwise.
+With the soundbank generated you can save your project and close Wwise. You can now move on to [[Building and Testing]] your mod.
