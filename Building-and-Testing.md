@@ -28,4 +28,16 @@ To test the actual main content of your soundset, you'll need a character using 
 * Ensure that your sounds have equivalent falloff to the vanilla soundsets as you pan the camera away from the selected unit
 * Ensure that your sounds properly play for given Events (note that some Events have a low probability to occur, e.g. moving)
 
-Depending on the results of your testing, you may need to refer back to the [[custom settings|Creating-the-SoundBank-in-Wwise#a-note-on-custom-settings]] section of creating the soundbank.
+Depending on the results of your testing, you may need to refer back to the [[custom settings|Creating-the-SoundBank-in-Wwise#a-note-on-custom-settings]] section of the Creating the SoundBank portion of the guide.
+If your soundset is not working at all, ensure that: 
+* You have added all the Events to your soundbank
+* The Event names match the AkEvent names in the Asks blueprint (Main.cs)
+* The Events have attached audio (not flagged Missing)
+* You are not seeing any error messages in player.log
+
+If the issues persist, please post your VS error log in the `#mod-dev-technical` channel of the [official Owlcat Discord server](https://discord.com/invite/owlcat).
+
+## Publish the Mod
+Assuming you plan on releasing your mod publicly, you may wish to try a small beta period first. You can try recruiting some willing ~guinea pigs~ volunteer testers in the `#mod-user-general` channel of the Owlcat Discord, or on the [/r/Pathfinder_Kingmaker subreddit](https://old.reddit.com/r/Pathfinder_Kingmaker).
+
+If you plan to upload your mod to Github, you'll want to edit the Repository.json file, found in the root `<ProjectName> folder`, in a text editor or directly on Github itself. You can add the `DownloadUrl` field to point to the archive of your latest release. You may want to examine some other mods to see examples of how this is done.
