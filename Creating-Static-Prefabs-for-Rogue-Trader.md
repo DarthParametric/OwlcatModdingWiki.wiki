@@ -1,0 +1,19 @@
+***N.B.:*** *This guide relies on the use of [MicroPatches v1.20+](https://github.com/microsoftenator2022/MicroPatches/releases/latest) for both the editor and the game. Things will not work correctly without both installed.*
+
+Ensure that you have set up the Unity template correctly, including install MicroPatches. At the time of writing, MicroPatches hasn't yet implemented the ability to instantiate game assets in the editor. Until that happens, you can download [this script](https://gist.github.com/DarthParametric/cd30575bd272f2d10f5d0aa1964914db) and place it in the `WhRtModTemplate\Assets\Editor\` folder. This will add an additional menu called `Importers` that will allow you to spawn a small number of game assets like weapons and creatures in the editor for reference purposes (requires Game Services to be running).
+
+From the Importers menu, select a vanilla asset that is closest in type to your custom asset. For example, `Importers` &rarr; `Weapons` &rarr; `Ranged` &rarr; `Rifles` &rarr; `Sniper Rifle`. The asset will be instantiated in the scene so that you can use it for reference. To prevent your view of the object being obscured, it is recommended to open the Gizmos menu (far right end of viewport toolbar) and uncheck `FxLocator` (you'll see these as a white square when enabled). You may need to adjust the viewport width to reveal this menu.
+
+## Asset Import and Setup
+Ensure you have prepared your assets ahead of time (this guide does not cover asset creation). At bare minimum this will be a mesh, typically exported as an FBX, and a texture set, typically comprising diffuse map, masks map, and normal map. TGA is the recommended texture format. Note that normal maps must be standard RGB tangent space (i.e. blue). If you are re-using game assets, ensure you deswizzle any normal map before importing. For custom normal maps, make sure to export them in OpenGL format (Y+). Texture resolution for vanilla models is typically 512x512. It is not recommended to exceed 2K for custom textures. It is assumed your textures will be power of 2/square.
+
+Create your mod folder in the template if you haven't already done so. Import your assets into the Content folder. Select each texture in turn and adjust the following settings in the Inspector:
+
+For the diffuse map, typically you will set `Alpha Source` to `None`, unless you explicitly require transparency and have an alpha mask for it. Under `Advanced`, set `Filter Mode` to `Trilinear`. Below that, switch from the `Default` tab to the `Windows, Mac, Linux Settings` tab, enable the `Override` checkbox and change `Resize Algorithm` to `Bilinear`. Click the `Apply` button.
+
+For the masks map, untick the `sRGB` checkbox, set `Alpha Source` to `None`. Under `Advanced`, set `Filter Mode` to `Trilinear`. Below that, switch from the `Default` tab to the `Windows, Mac, Linux Settings` tab, enable the `Override` checkbox and change `Resize Algorithm` to `Bilinear`. Click the `Apply` button.
+
+For the normal map, in the `Texture Type` drop-down, choose `Normal map`. Under `Advanced`, set `Filter Mode` to `Trilinear`. Below that, switch from the `Default` tab to the `Windows, Mac, Linux Settings` tab, enable the `Override` checkbox and change `Resize Algorithm` to `Bilinear`. Click the `Apply` button. Note that if you have imported a DirectX (Y-) normal map, you can check the `Flip Green Channel` checkbox to switch it to the required OpenGL (Y+).
+
+Somewhere in the Content folder, right click and in the pop-up menu choose `Create` &rarr; `Material`. Rename it whatever you like, although it is recommended to both use a standard prefix for all materials (like `Mat_`) and name it something suitably descriptive. This is especially important when you are planning on multiple texture variants of the same model.
+
