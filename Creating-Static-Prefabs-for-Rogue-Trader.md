@@ -4,7 +4,7 @@ Ensure that you have set up the Unity template correctly, including install Micr
 
 From the Importers menu, select a vanilla asset that is closest in type to your custom asset. For example, `Importers` &rarr; `Weapons` &rarr; `Ranged` &rarr; `Rifles` &rarr; `Sniper Rifle`. The asset will be instantiated in the scene so that you can use it for reference. To prevent your view of the object being obscured, it is recommended to open the Gizmos menu (far right end of viewport toolbar) and uncheck `FxLocator` (you'll see these as a white square when enabled). You may need to adjust the viewport width to reveal this menu.
 
-## Asset Import and Setup
+## Asset Import and Configuration
 Ensure you have prepared your assets ahead of time (this guide does not cover asset creation). At bare minimum this will be a mesh, typically exported as an FBX, and a texture set, typically comprising diffuse map, masks map, and normal map. TGA is the recommended texture format. Note that normal maps must be standard RGB tangent space (i.e. blue). If you are re-using game assets, ensure you deswizzle any normal map before importing. For custom normal maps, make sure to export them in OpenGL format (Y+). Texture resolution for vanilla models is typically 512x512. It is not recommended to exceed 2K for custom textures. It is assumed your textures will be power of 2/square.
 
 Create your mod folder in the template if you haven't already done so. Import your assets into the Content folder. Select each texture in turn and adjust the following settings in the Inspector:
@@ -15,5 +15,15 @@ For the masks map, untick the `sRGB` checkbox, set `Alpha Source` to `None`. Und
 
 For the normal map, in the `Texture Type` drop-down, choose `Normal map`. Under `Advanced`, set `Filter Mode` to `Trilinear`. Below that, switch from the `Default` tab to the `Windows, Mac, Linux Settings` tab, enable the `Override` checkbox and change `Resize Algorithm` to `Bilinear`. Click the `Apply` button. Note that if you have imported a DirectX (Y-) normal map, you can check the `Flip Green Channel` checkbox to switch it to the required OpenGL (Y+).
 
+Select your mesh. In the Inspector, switch to the `Rig` tab. For a truly static mesh you can set `Animation Type` to `None` and hit `Apply`. In the `Animation` tab, uncheck both checkboxes and hit `Apply`. In the `Materials` tab, change `Material Creation Mode` to `None` and hit `Apply`.
+
 Somewhere in the Content folder, right click and in the pop-up menu choose `Create` &rarr; `Material`. Rename it whatever you like, although it is recommended to both use a standard prefix for all materials (like `Mat_`) and name it something suitably descriptive. This is especially important when you are planning on multiple texture variants of the same model.
 
+## GameObject Creation and Setup
+Prefabs are essentially just a collection of empty GameObjects that hold references to actual assets like meshes, materials, scripts, etc. They are similar in some respects to null/dummy objects in 3D modelling programs. The use of references allows a lot of flexibility, for example creating texture variants of a single mesh without the need to duplicate said mesh. Each prefab can reference the same source mesh and use a different material.
+
+In the scene hierarchy, create a new empty GameObject. You can do this from the `GameObject` &rarr; `Create Empty` menu, or via the shortcut Ctrl + Shift + N. This is your prefab root. Rename it as appropriate. In the Inspector, zero out its X/Y/Z position co-ordinates in the `Transform` section. As you will have noticed if you have imported a vanilla game asset and/or perused the game bundles, these typically have a universal prefix that denotes their type. In the case of weapons, this is `MSW_` in the case of melee weapons, `PSW_` in the case of pistols, `BSW_` in the case of rifles and similar medium ranged weapons, and `HSW_` in the case of heavy ranged weapons. You can name your prefab whatever you wish, but it is useful to stick to the vanilla conventions for reasons of clarity. With the root GameObject selected, choose `GameObject` &rarr; `Create Empty Child` (Alt + Shift + N). Select the root object again and repeat as necessary. For ranged weapons, you'll typically need four child objects. Use the instantiated game asset as a guide for what your particular prefab will require.
+
+One of these will be your primary mesh reference, one or more may be secondary mesh references (like a magazine for ranged weapons). These will typically be identified as such by their suffix. For example `_weapon` for the primary mesh and `_ammo` for the magazine secondary mesh. The rest are typically VFX locators for things like muzzle flash and ejection port shell casings. Name these as appropriate.
+
+With your prefab hierarchy created, it's time to add the Components to each GameObject. Start with the root object. 
